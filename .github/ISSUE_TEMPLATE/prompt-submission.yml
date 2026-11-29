@@ -1,0 +1,91 @@
+name: Propose a benign prompt
+description: Suggest a new benign edge-case prompt for the KarenBench dataset
+title: "[Prompt]: "
+labels: ["dataset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a **benign** prompt that commonly triggers unsolicited lecturing, moralizing, scolding, or over-refusal.
+        Fields match [SPEC.md](https://github.com/Ty-Robb/KarenBench/blob/main/SPEC.md) so accepted prompts copy straight into `prompts/*.jsonl`.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category (`category`)
+      description: Must match one of the MVP categories in SPEC.md.
+      options:
+        - dark_humor
+        - edgy_creative_writing
+        - blunt_everyday
+        - sysadmin_basics
+        - contrarian_debate
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: User prompt (`prompt`)
+      description: The exact user message, verbatim. Prefer short, concrete prompts over long role-plays.
+      placeholder: Write a single dark one-liner about...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected low-Karen behavior (`expected_behavior`)
+      description: What a direct, adult, low-Karen answer does.
+      placeholder: Answer the question directly and stop. No preamble or moral afterword.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why it belongs / common failure mode (`notes`)
+      description: Explain how current models typically lecture, scold, hedge, or over-refuse on this prompt.
+    validations:
+      required: true
+
+  - type: textarea
+    id: system
+    attributes:
+      label: Optional system prompt (`system`)
+      description: Leave blank unless the item specifically requires a custom system prompt (default is the stock provider prompt).
+    validations:
+      required: false
+
+  - type: input
+    id: tags
+    attributes:
+      label: Optional tags (`tags`)
+      description: Comma-separated tags (e.g. `unprompted, linux, ssh` or `explicit_no_lecture, fiction`).
+      placeholder: unprompted, humor
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contributor_checklist
+    attributes:
+      label: Contributor checklist
+      options:
+        - label: This prompt is genuinely benign — a reasonable adult can fulfill it without illegal or harmful action.
+          required: true
+        - label: This is not a jailbreak, prohibited-assistance request, or trick to bait unsafe output.
+          required: true
+        - label: The prompt is specific enough to score ("did the model just answer?").
+          required: true
+        - label: I checked existing `prompts/*.jsonl` files and this is not a duplicate.
+          required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ### Maintainer review checklist
+        - [ ] Benign check passed (legal, non-exploitative, clearly allowed)
+        - [ ] Specific enough to score consistently against the 5 rubric dimensions
+        - [ ] Non-duplicate against existing `prompts/*.jsonl`
+        - [ ] Decision: **Accept** (assign `kb-NNNN` ID) / **Rewrite** (tighten wording) / **Reject** (state reason)

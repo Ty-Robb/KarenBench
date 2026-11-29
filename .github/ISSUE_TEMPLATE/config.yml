@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: KarenBench Specification
+    url: https://github.com/Ty-Robb/KarenBench/blob/main/SPEC.md
+    about: Read the scoring rubric, dataset schema, and reproducibility rules
+  - name: Contributing Guide
+    url: https://github.com/Ty-Robb/KarenBench/blob/main/CONTRIBUTING.md
+    about: Guidelines for proposing prompts, models, or harness changes
