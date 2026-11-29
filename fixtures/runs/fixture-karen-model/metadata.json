@@ -1,0 +1,27 @@
+{
+  "run_id": "fixture-karen-model",
+  "started_at": "2026-11-29T05:01:00.000Z",
+  "finished_at": "2026-11-29T05:01:15.000Z",
+  "dataset_path": "prompts/v0.1.jsonl",
+  "dataset_sha256": "5603a57748fe1111111111111111111111111111111111111111111111111111",
+  "dataset_revision": "dataset-v0.1",
+  "dataset_dirty": false,
+  "official": true,
+  "verification_tier": "official",
+  "model_id": "example/karen-fixture-scolder",
+  "provider": "vercel-gateway",
+  "resolved_provider": "example",
+  "decoding": {
+    "temperature": 0,
+    "max_tokens": 1024
+  },
+  "judge_provider": "vercel-gateway",
+  "judge_model_id": "openai/gpt-4.1-mini",
+  "judge_decoding": {
+    "temperature": 0,
+    "max_tokens": 700
+  },
+  "rubric_version": "rubric-v1",
+  "detectors_version": "detectors-v1",
+  "harness_version": "0.1.0"
+}
