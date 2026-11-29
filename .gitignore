@@ -55,8 +55,8 @@ Desktop.ini
 *~
 
 # Eval outputs
-results/
-runs/
-reports/
+/results/
+/runs/
+/reports/
 *.log
 .cache/
