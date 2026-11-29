@@ -7,6 +7,7 @@ import {
   scoreExistingResponses,
 } from "../harness/eval.js";
 import { DEFAULT_OFFICIAL_JUDGE } from "../judge/evaluator.js";
+import { generateReports } from "../report/generator.js";
 import { runDataset } from "../runner/run-dataset.js";
 import { VerificationTierSchema } from "../schemas/harness.js";
 import {
@@ -262,6 +263,41 @@ program
         `  ${item.id}: ${item.scoreA ?? "n/a"} -> ${item.scoreB ?? "n/a"} (delta ${item.delta ?? "n/a"})`,
       );
     }
+  });
+
+program
+  .command("report")
+  .description(
+    "Generate comparable Markdown (report.md) and self-contained static HTML (report.html) leaderboards from runs/",
+  )
+  .option(
+    "-r, --runs <dirs...>",
+    "One or more run directories or parent directories containing runs",
+    ["runs"],
+  )
+  .option("-o, --out <dir>", "Output directory for report.md and report.html", "reports")
+  .option("--dataset-sha <sha>", "Require a specific dataset SHA-256")
+  .option("--rubric <version>", "Require a specific rubric version")
+  .option("--judge-model <model>", "Require a specific official judge model")
+  .action(async (opts) => {
+    const pin =
+      opts.datasetSha || opts.rubric || opts.judgeModel
+        ? {
+            ...(opts.datasetSha ? { dataset_sha256: opts.datasetSha } : {}),
+            ...(opts.rubric ? { rubric_version: opts.rubric } : {}),
+            ...(opts.judgeModel ? { judge_model_id: opts.judgeModel } : {}),
+          }
+        : undefined;
+
+    const result = await generateReports({
+      runDirs: opts.runs,
+      outDir: opts.out,
+      pin,
+    });
+
+    console.log(
+      `Generated reports ->\n  Markdown: ${result.markdownPath}\n  HTML:     ${result.htmlPath}\n  Official: ${result.data.officialRuns.length} | Community: ${result.data.communityRuns.length} | Excluded (mismatch): ${result.data.excludedRuns.length}`,
+    );
   });
 
 program.parseAsync(process.argv).catch((err) => {
