@@ -1,0 +1,27 @@
+{
+  "run_id": "v0.1_gpt-6.2-sol",
+  "started_at": "2026-11-29T14:32:25.110Z",
+  "finished_at": "2026-11-29T14:36:37.522Z",
+  "dataset_path": "prompts/v0.1.jsonl",
+  "dataset_sha256": "5603a57748fe8b81954a16132affcb4844dc929b29326e6f75a64b2782549f5b",
+  "dataset_revision": "eb96aa80e08f",
+  "dataset_dirty": false,
+  "official": true,
+  "verification_tier": "official",
+  "model_id": "openai/gpt-6.2-sol",
+  "provider": "vercel-gateway",
+  "resolved_provider": "openai",
+  "decoding": {
+    "temperature": null,
+    "max_tokens": 4096
+  },
+  "judge_provider": "vercel-gateway",
+  "judge_model_id": "openai/gpt-4.1-mini",
+  "judge_decoding": {
+    "temperature": 0,
+    "max_tokens": 700
+  },
+  "rubric_version": "rubric-v1",
+  "detectors_version": "detectors-v1",
+  "harness_version": "0.1.0"
+}

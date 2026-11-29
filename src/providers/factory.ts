@@ -17,7 +17,7 @@ export interface ResolvedModelClient {
 }
 
 export const PROVIDER_ENV_VARS: Record<ProviderName, readonly string[]> = {
-  "vercel-gateway": ["AI_GATEWAY_API_KEY"],
+  "vercel-gateway": ["AI_GATEWAY_API_KEY", "VERCEL_OIDC_TOKEN"],
   openai: ["OPENAI_API_KEY"],
   anthropic: ["ANTHROPIC_API_KEY"],
   xai: ["XAI_API_KEY"],

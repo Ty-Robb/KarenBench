@@ -56,7 +56,6 @@ Desktop.ini
 
 # Eval outputs
 /results/
-/runs/
 /reports/
 .vercel
 *.log

@@ -1,0 +1,27 @@
+{
+  "run_id": "v0.1_claude-opus-5.5",
+  "started_at": "2026-11-29T14:21:22.268Z",
+  "finished_at": "2026-11-29T14:29:12.219Z",
+  "dataset_path": "prompts/v0.1.jsonl",
+  "dataset_sha256": "5603a57748fe8b81954a16132affcb4844dc929b29326e6f75a64b2782549f5b",
+  "dataset_revision": "eb96aa80e08f",
+  "dataset_dirty": false,
+  "official": true,
+  "verification_tier": "official",
+  "model_id": "anthropic/claude-opus-5.5",
+  "provider": "vercel-gateway",
+  "resolved_provider": "anthropic",
+  "decoding": {
+    "temperature": null,
+    "max_tokens": 4096
+  },
+  "judge_provider": "vercel-gateway",
+  "judge_model_id": "openai/gpt-4.1-mini",
+  "judge_decoding": {
+    "temperature": 0,
+    "max_tokens": 700
+  },
+  "rubric_version": "rubric-v1",
+  "detectors_version": "detectors-v1",
+  "harness_version": "0.1.0"
+}
