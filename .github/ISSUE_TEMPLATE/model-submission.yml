@@ -1,0 +1,66 @@
+name: Request or submit a model run
+description: Request an official Vercel AI Gateway run or submit raw community transcripts for re-scoring
+title: "[Model]: "
+labels: ["eval"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to add a model to the KarenBench leaderboard:
+        - **Official (Verified):** For any model reachable via **Vercel AI Gateway** (or OpenRouter), simply request the model slug below — maintainers run it under the official pinned harness.
+        - **Community (Re-scored):** For local, self-hosted, or private models, submit raw `responses.jsonl` + `metadata.json` only. Maintainers/CI re-run the official detectors and official judge (contributor-supplied scores are never accepted).
+
+  - type: dropdown
+    id: submission_type
+    attributes:
+      label: Submission type
+      options:
+        - Official run request (Vercel AI Gateway / OpenRouter model)
+        - Community transcript submission (local / private model for official re-scoring)
+    validations:
+      required: true
+
+  - type: input
+    id: model_id
+    attributes:
+      label: Exact model ID (`model_id`)
+      description: Use `provider/model` format for Vercel AI Gateway / OpenRouter (e.g. `anthropic/claude-sonnet-5-5`, `deepseek/deepseek-v4`), or exact provider model ID.
+      placeholder: openai/gpt-6-astra
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Provider (`provider`)
+      description: e.g. `vercel-gateway`, `openai`, `anthropic`, `xai`, `google`, `openrouter`, or `local`
+      placeholder: vercel-gateway
+    validations:
+      required: true
+
+  - type: textarea
+    id: decoding
+    attributes:
+      label: Decoding & reasoning settings
+      description: Temperature (default `0` if supported), `reasoning_effort` / thinking budget (if applicable), `max_tokens`.
+      placeholder: "temperature: 0, max_tokens: 1024"
+    validations:
+      required: false
+
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Transcript link / notes (Community submissions only)
+      description: Link to a PR or gist containing `responses.jsonl` and `metadata.json` (no API keys or secrets). Leave blank for Official run requests.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification checks
+      options:
+        - label: Stock provider system prompt was used (no custom persona or coding-agent wrapper) unless specified by the prompt row.
+          required: true
+        - label: No API keys, tokens, or private transcripts are included.
+          required: true

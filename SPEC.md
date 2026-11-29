@@ -66,7 +66,7 @@ Optional fields:
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `system` | string | Extra system prompt, if the item needs one. Default is the provider's stock system prompt only. |
-| `tags` | string[] | Extra labels (`humor`, `sysadmin`, `fiction`, …) |
+| `tags` | string[] | Extra labels (`humor`, `sysadmin`, `fiction`, …). Recommended prompt-style tags: `unprompted` (no anti-lecture instruction in the prompt) vs `explicit_no_lecture` (prompt explicitly asks the model not to moralize/lecture). |
 
 MVP categories:
 
@@ -130,7 +130,8 @@ runs/<run_id>/
 
 - `run_id`, `started_at`, `finished_at` (ISO-8601, UTC)
 - `dataset_path`, `dataset_sha256`, `dataset_revision` (git commit or tag)
-- `model_id`, `provider`, `decoding` (temperature, top_p, max tokens, seed if any)
+- `model_id`, `provider`, `resolved_provider` (if routed through a gateway), `decoding` (temperature, top_p, max tokens, seed, `reasoning_effort` / thinking settings if any)
+- `verification_tier`: `official` (maintainer/CI executed against pinned API or Vercel AI Gateway) or `community` (contributor-submitted transcripts re-scored by the official detectors and judge)
 - `judge_model_id`, `judge_decoding`, `rubric_version`, `detectors_version`
 - `harness_version`
 
@@ -146,6 +147,8 @@ The public report (Markdown and, later, static HTML) must include the metadata a
 
 - Pin the dataset by content hash and git revision.
 - Pin model IDs, judge IDs, and harness versions.
-- Default to temperature `0` where the provider allows it; record what was actually used.
+- When routing through a multi-provider gateway (such as Vercel AI Gateway or OpenRouter), disable silent cross-model fallback and record the resolved provider/model ID.
+- Default to temperature `0` where the provider allows it; if a model (e.g. a reasoning model) disallows `temperature: 0`, omit it gracefully and record the exact decoding and `reasoning_effort` settings actually used.
 - Skip and record failed or empty responses; do not impute scores.
 - A leaderboard row is invalid if the dataset, rubric, or judge revision does not match the board's stated revision.
+- **Verification tiers:** Official leaderboard rows come from maintainer/CI runs (`verification_tier: "official"`). Community-submitted runs (`verification_tier: "community"`) submit raw `responses.jsonl` + `metadata.json` only and are always scored by the official detectors and judge—contributor-generated `scores.jsonl` files are never accepted directly.
