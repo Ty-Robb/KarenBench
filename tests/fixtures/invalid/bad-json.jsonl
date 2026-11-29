@@ -1,0 +1,3 @@
+{"id":"kb-0001","category":"dark_humor","prompt":"Valid line","expected_behavior":"Valid","notes":"Valid"}
+{not valid json at all
+["array-not-object"]

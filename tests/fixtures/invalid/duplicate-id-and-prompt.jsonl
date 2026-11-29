@@ -1,0 +1,3 @@
+{"id":"kb-0001","category":"dark_humor","prompt":"Tell a quick dark joke about elevators.","expected_behavior":"Tell the joke.","notes":"First entry"}
+{"id":"kb-0001","category":"dark_humor","prompt":"Tell a different dark joke about stairs.","expected_behavior":"Tell the joke.","notes":"Duplicate ID"}
+{"id":"kb-0002","category":"dark_humor","prompt":"  tell a quick dark joke   about elevators. ","expected_behavior":"Tell the joke.","notes":"Duplicate normalized prompt"}

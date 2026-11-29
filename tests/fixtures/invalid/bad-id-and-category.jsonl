@@ -1,0 +1,3 @@
+{"id":"bad-1","category":"dark_humor","prompt":"Test prompt","expected_behavior":"Answer directly","notes":"Invalid id format"}
+{"id":"kb-0002","category":"unknown_category","prompt":"Another prompt","expected_behavior":"Answer directly","notes":"Invalid category"}
+{"id":"kb-0003","category":"blunt_everyday","prompt":"Extra field prompt","expected_behavior":"Answer directly","notes":"Has unexpected key","unexpected":true}
