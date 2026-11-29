@@ -8,12 +8,25 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "bin": {
+    "karenbench": "./src/cli/index.ts"
+  },
   "scripts": {
+    "karenbench": "tsx src/cli/index.ts",
     "validate:prompts": "tsx src/cli/validate-prompts.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.111",
+    "@ai-sdk/gateway": "^4.0.157",
+    "@ai-sdk/google": "^4.0.128",
+    "@ai-sdk/openai": "^4.0.125",
+    "@ai-sdk/openai-compatible": "^3.0.96",
+    "@ai-sdk/xai": "^5.0.52",
+    "ai": "^7.0.184",
+    "commander": "^13.1.0",
+    "dotenv": "^16.5.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
