@@ -1,4 +1,4 @@
-name: Validate prompts and tests
+name: Validate prompts, hygiene, and tests
 
 on:
   pull_request:
@@ -6,20 +6,30 @@ on:
       - "prompts/**"
       - "src/**"
       - "tests/**"
+      - "scripts/**"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "VOUCHED.td"
       - "package.json"
       - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - "tsconfig.json"
-      - ".github/workflows/validate-prompts.yml"
+      - ".github/**"
   push:
     branches: [main]
     paths:
       - "prompts/**"
       - "src/**"
       - "tests/**"
+      - "scripts/**"
+      - "AGENTS.md"
+      - "CLAUDE.md"
+      - "VOUCHED.td"
       - "package.json"
       - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - "tsconfig.json"
-      - ".github/workflows/validate-prompts.yml"
+      - ".github/**"
 
 jobs:
   validate:
@@ -45,3 +55,9 @@ jobs:
 
       - name: Validate prompt datasets
         run: pnpm validate:prompts
+
+      - name: Check repo hygiene
+        run: pnpm check:hygiene
+
+      - name: Verify site build
+        run: pnpm build:site

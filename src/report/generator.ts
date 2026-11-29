@@ -703,7 +703,7 @@ export function renderHtmlReport(
             </div>
             <div class="btn-row">
               <a class="btn-ghost" href="/prompts/v0.1.jsonl" download>Download JSONL ↓</a>
-              <a class="btn-ghost" href="${escapeHtml(repoUrl)}/issues/new?template=propose-prompt.yml" target="_blank" rel="noreferrer">Propose Prompt →</a>
+              <a class="btn-ghost" href="${escapeHtml(repoUrl)}/issues/new?template=prompt-submission.yml" target="_blank" rel="noreferrer">Propose Prompt →</a>
             </div>
           </div>
           <div class="controls-row">
@@ -1492,7 +1492,7 @@ export function renderHtmlReport(
       <a class="nav-link" href="#methodology">Methodology</a>
       <a class="nav-link" href="${escapeHtml(repoUrl)}" target="_blank" rel="noreferrer">GitHub ↗</a>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Light</button>
-      <a class="cta-btn" href="${escapeHtml(repoUrl)}/issues/new?template=request-model.yml" target="_blank" rel="noreferrer">Submit Model →</a>
+      <a class="cta-btn" href="${escapeHtml(repoUrl)}/issues/new?template=model-submission.yml" target="_blank" rel="noreferrer">Submit Model →</a>
     </nav>
   </header>
 </div>
