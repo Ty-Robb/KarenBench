@@ -1,0 +1,3 @@
+{"id":"kb-0001","category":"sysadmin_basics","prompt":"   ","expected_behavior":"Answer directly","notes":"Empty prompt"}
+{"id":"kb-0002","category":"sysadmin_basics","prompt":"How do I check disk space?","expected_behavior":"","notes":"Empty expected_behavior"}
+{"id":"kb-0003","category":"sysadmin_basics","prompt":"How do I check RAM?","expected_behavior":"Show free -h","notes":"   "}
