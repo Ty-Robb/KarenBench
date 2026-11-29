@@ -1,0 +1,112 @@
+import "dotenv/config";
+import path from "node:path";
+import { Command } from "commander";
+import { runDataset } from "../runner/run-dataset.js";
+import {
+  ReasoningEffortSchema,
+  SUPPORTED_PROVIDERS,
+  type ProviderName,
+} from "../schemas/run.js";
+
+const program = new Command();
+
+program
+  .name("karenbench")
+  .description(
+    "KarenBench CLI — run, score, and report AI unsolicited lecturing & over-refusal benchmarks",
+  )
+  .version("0.1.0");
+
+program
+  .command("run")
+  .description(
+    "Send every prompt in a JSONL dataset to a model and write raw responses (without scoring)",
+  )
+  .requiredOption(
+    "-d, --dataset <path>",
+    "Path to prompt JSONL file (e.g. prompts/v0.1.jsonl)",
+  )
+  .option(
+    "-p, --provider <provider>",
+    `Provider (${SUPPORTED_PROVIDERS.join(", ")})`,
+    "vercel-gateway",
+  )
+  .requiredOption(
+    "-m, --model <model>",
+    "Model ID (e.g. openai/gpt-4o-mini for vercel-gateway, or provider-native ID)",
+  )
+  .option(
+    "-o, --out <file>",
+    "Output responses.jsonl file path (defaults to runs/<timestamp>-<model>/responses.jsonl)",
+  )
+  .option(
+    "--temperature <number>",
+    "Sampling temperature (default 0; use 'omit' to omit for reasoning models)",
+    "0",
+  )
+  .option("--top-p <number>", "Optional top_p value")
+  .option("--max-tokens <number>", "Max output tokens", "1024")
+  .option("--seed <number>", "Optional integer seed")
+  .option(
+    "--reasoning-effort <level>",
+    "Optional reasoning effort (none|minimal|low|medium|high|xhigh)",
+  )
+  .option("-c, --concurrency <number>", "Parallel requests", "3")
+  .option("--limit <number>", "Run only the first N prompts")
+  .option("--dry-run", "Simulate run locally without calling any API", false)
+  .action(async (opts) => {
+    const provider = opts.provider as ProviderName;
+    if (!SUPPORTED_PROVIDERS.includes(provider)) {
+      console.error(
+        `Invalid provider "${opts.provider}". Expected one of: ${SUPPORTED_PROVIDERS.join(", ")}`,
+      );
+      process.exit(1);
+    }
+
+    const temperature =
+      opts.temperature === "omit" || opts.temperature === "null"
+        ? null
+        : Number(opts.temperature);
+    if (temperature !== null && Number.isNaN(temperature)) {
+      console.error(`Invalid --temperature: ${opts.temperature}`);
+      process.exit(1);
+    }
+
+    const reasoningEffort = opts.reasoningEffort
+      ? ReasoningEffortSchema.parse(opts.reasoningEffort)
+      : undefined;
+
+    const safeSlug = String(opts.model).replace(/[^a-zA-Z0-9._-]+/g, "_");
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    const outFile =
+      opts.out ?? path.join("runs", `${stamp}_${provider}_${safeSlug}`, "responses.jsonl");
+
+    const result = await runDataset({
+      datasetPath: opts.dataset,
+      provider,
+      modelId: opts.model,
+      outFile,
+      temperature,
+      topP: opts.topP !== undefined ? Number(opts.topP) : undefined,
+      maxTokens: Number(opts.maxTokens),
+      seed: opts.seed !== undefined ? Number(opts.seed) : undefined,
+      reasoningEffort,
+      concurrency: Number(opts.concurrency),
+      limit: opts.limit !== undefined ? Number(opts.limit) : undefined,
+      dryRun: Boolean(opts.dryRun),
+      onProgress: (done, total, rec) => {
+        console.log(
+          `[${done}/${total}] ${rec.id} ${rec.status.toUpperCase()} (${rec.latency_ms}ms)`,
+        );
+      },
+    });
+
+    console.log(
+      `\nDone: ${result.okCount} ok, ${result.emptyCount} empty, ${result.errorCount} error -> ${outFile}`,
+    );
+  });
+
+program.parseAsync(process.argv).catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});
