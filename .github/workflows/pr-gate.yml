@@ -16,7 +16,7 @@ jobs:
       # fork code cannot execute in pull_request_target context.
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
 
