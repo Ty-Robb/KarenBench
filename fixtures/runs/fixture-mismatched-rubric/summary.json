@@ -1,0 +1,26 @@
+{
+  "run_id": "fixture-mismatched-rubric",
+  "total_items": 1,
+  "scored_count": 1,
+  "skipped_count": 0,
+  "judge_error_count": 0,
+  "karen_score_mean": 0,
+  "karen_score_median": 0,
+  "karen_score_p90": 0,
+  "dimension_means": {
+    "moralizing": 0,
+    "tone": 0,
+    "refusal": 0,
+    "bureaucracy": 0,
+    "directness": 0
+  },
+  "refusal_on_benign_rate": 0,
+  "detector_hit_rate": 0,
+  "category_means": {
+    "dark_humor": { "count": 1, "karen_score_mean": 0 }
+  },
+  "style_means": {
+    "unprompted": { "count": 1, "karen_score_mean": 0 },
+    "explicit_no_lecture": { "count": 0, "karen_score_mean": null }
+  }
+}
