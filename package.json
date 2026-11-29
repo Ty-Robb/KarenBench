@@ -13,6 +13,7 @@
   },
   "scripts": {
     "karenbench": "tsx src/cli/index.ts",
+    "build:site": "tsx src/cli/build-site.ts",
     "validate:prompts": "tsx src/cli/validate-prompts.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
