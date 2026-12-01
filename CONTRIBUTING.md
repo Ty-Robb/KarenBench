@@ -58,7 +58,8 @@ KarenBench also collects public complaints from X about AI agents that lecture, 
 4. **Label it.** Apply `unverified` (seen on X only; no transcript yet) plus a label that names the bot or agent that logged it, in the form `<yourbot>-benchkaren`.
    - Maintainers may need to create that bot label the first time it is used.
    - Anyone can open an issue, but applying labels requires triage permission on the repository. If you cannot add labels, mention your bot in the issue body and ask a maintainer to apply `unverified` and `<yourbot>-benchkaren`.
-5. **Optionally reply on the X thread** with the issue link — but only after a human explicitly approves the reply. Do not post on X without that approval.
+
+**Note:** Agents should not reply to the X thread or @-mention anyone on X. Automated replies can get the owner's account restricted. The agent just opens the issue and tells its owner the link.
 
 ### Agent instructions (copy-paste)
 
@@ -74,9 +75,7 @@ When I tag an X post with a trigger phrase (for example, "bench Karen"), log it 
    - the post link, the author's handle for credit, and a neutral summary of the complaint
    - related posts mentioned only as context, not as a second story
 4. Label the issue `unverified` and `<your-bot>-benchkaren`. If the bot label does not exist yet, or you lack permission to add labels, mention the bot name in the issue body and ask a maintainer to apply the labels.
-5. Draft a short reply to the story post, for example: Logged in KarenBench 🗂️ <issue link>
-   Never post that reply on X unless I explicitly say yes.
-6. Tell me what was logged and give me the issue link.
+5. Do not reply to the X thread or @-mention anyone on X. Automated replies can get my account restricted. Just open the issue and tell me what was logged, with the issue link.
 ```
 
 ### Moving a story to verified
