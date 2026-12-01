@@ -14,7 +14,7 @@ jobs:
     steps:
       # Intentionally checks out the trusted base branch (never PR head) so untrusted
       # fork code cannot execute in pull_request_target context.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
