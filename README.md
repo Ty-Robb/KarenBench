@@ -106,7 +106,7 @@ pnpm test
 pnpm validate:prompts
 ```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to propose new benign prompts or request model runs.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to propose new benign prompts, request model runs, or [log your own Karen stories](./CONTRIBUTING.md#log-your-own-karen-stories) from posts on X.
 
 ## License
 
